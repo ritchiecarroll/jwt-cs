@@ -1,4 +1,4 @@
-namespace go.github.com.golang_jwt.jwt;
+namespace go.github.com.golang_jwt.jwt.v5;
 
 partial class jwt_package {
 

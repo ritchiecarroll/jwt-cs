@@ -1,13 +1,14 @@
 namespace go.github.com.golang_jwt.jwt.v5;
 
 using http = net.http_package;
-using jwt = go.github.com.golang_jwt.jwt.jwt_package;
-using go.github.com.golang_jwt.jwt;
+using jwt = go.github.com.golang_jwt.jwt.v5.jwt_package;
+using go.github.com.golang_jwt.jwt.v5;
 using net;
+using ꓸꓸꓸParseFromRequestOption = variadic<request_package.ParseFromRequestOption>;
 
 partial class request_package {
 
-public static (ж<jwt.Token> token, error err) ParseFromRequest(ж<http.Request> req, Extractor extractor, Func<ж<jwt.Token>, (any, error)> keyFunc, params Span<Action<ж<fromRequestParser>>> optionsʗp) {
+public static (ж<jwt.Token> token, error err) ParseFromRequest(ж<http.Request> req, Extractor extractor, jwt.Keyfunc keyFunc, params ꓸꓸꓸParseFromRequestOption optionsʗp) {
     error err = default;
     var options = optionsʗp.sslice();
 
@@ -32,7 +33,7 @@ public static (ж<jwt.Token> token, error err) ParseFromRequest(ж<http.Request>
     return p.parser.ParseWithClaims(tokenString, p.claims, keyFunc);
 }
 
-public static (ж<jwt.Token> token, error err) ParseFromRequestWithClaims(ж<http.Request> req, Extractor extractor, jwt.Claims claims, Func<ж<jwt.Token>, (any, error)> keyFunc) {
+public static (ж<jwt.Token> token, error err) ParseFromRequestWithClaims(ж<http.Request> req, Extractor extractor, jwt.Claims claims, jwt.Keyfunc keyFunc) {
     return ParseFromRequest(req, extractor, keyFunc, WithClaims(claims));
 }
 
@@ -43,18 +44,18 @@ public partial struct fromRequestParser {
     internal ж<jwt.Parser> parser;
 }
 
-// type ParseFromRequestOption is a methodless func type — rendered inline as its base delegate
+public delegate void ParseFromRequestOption(ж<fromRequestParser> _);
 
-public static Action<ж<fromRequestParser>> WithClaims(jwt.Claims claims) {
-    return (ж<fromRequestParser> p) => {
+public static ParseFromRequestOption WithClaims(jwt.Claims claims) {
+    return [GoFunc("WithClaims.func1")] (ж<fromRequestParser> p) => {
         p.claims = claims;
     };
 }
 
-public static Action<ж<fromRequestParser>> WithParser(ж<jwt.Parser> Ꮡparser) {
+public static ParseFromRequestOption WithParser(ж<jwt.Parser> Ꮡparser) {
     ref var parser = ref Ꮡparser.DerefOrNull();
 
-    return (ж<fromRequestParser> p) => {
+    return [GoFunc("WithParser.func1")] (ж<fromRequestParser> p) => {
         p.parser = Ꮡparser;
     };
 }

@@ -1,4 +1,4 @@
-namespace go.github.com.golang_jwt.jwt;
+namespace go.github.com.golang_jwt.jwt.v5;
 
 using bytes = bytes_package;
 using base64 = encoding.base64_package;
@@ -7,7 +7,7 @@ using fmt = fmt_package;
 using strings = strings_package;
 using encoding;
 using io = io_package;
-using static jwt_package;
+using ꓸꓸꓸParserOption = variadic<jwt_package.ParserOption>;
 
 partial class jwt_package {
 
@@ -22,7 +22,7 @@ partial struct Parser {
     internal bool decodePaddingAllowed;
 }
 
-public static ж<Parser> NewParser(params Span<Action<ж<Parser>>> optionsʗp) {
+public static ж<Parser> NewParser(params ꓸꓸꓸParserOption optionsʗp) {
     var options = optionsʗp.sslice();
 
     var p = Ꮡ(new Parser(
@@ -36,13 +36,11 @@ public static ж<Parser> NewParser(params Span<Action<ж<Parser>>> optionsʗp) {
     return p;
 }
 
-} partial class jwtᴛParser {
-
-public static (ж<Token>, error) Parse(this ref Parser p, @string tokenString, Func<ж<Token>, (any, error)> keyFunc) {
+internal static (ж<Token>, error) Parse⁔(/*this*/ ref Parser p, @string tokenString, Keyfunc keyFunc) {
     return p.ParseWithClaims(tokenString, new MapClaims(new map<@string, any>{}), keyFunc);
 }
 
-public static (ж<Token>, error) ParseWithClaims(this ref Parser p, @string tokenString, Claims claims, Func<ж<Token>, (any, error)> keyFunc) {
+internal static (ж<Token>, error) ParseWithClaims⁔(/*this*/ ref Parser p, @string tokenString, Claims claims, Keyfunc keyFunc) {
     var (token, parts, err) = p.ParseUnverified(tokenString, claims);
     if (err != nil) {
         return (token, err);
@@ -109,7 +107,7 @@ public static (ж<Token>, error) ParseWithClaims(this ref Parser p, @string toke
     return (token, default);
 }
 
-public static (ж<Token> token, slice<@string> parts, error err) ParseUnverified(this ref Parser p, @string tokenString, Claims claimsʗp) {
+internal static (ж<Token> token, slice<@string> parts, error err) ParseUnverified⁔(/*this*/ ref Parser p, @string tokenString, Claims claimsʗp) {
     ж<Token> token = default;
     slice<@string> parts = default;
     error err = default;
@@ -175,8 +173,6 @@ public static (ж<Token> token, slice<@string> parts, error err) ParseUnverified
     return (token, parts, default);
 }
 
-} partial class jwt_package {
-
 internal static (slice<@string>, bool) splitToken(@string token) {
     var parts = new slice<@string>(3);
     var (header, remain, ok) = strings.Cut(token, tokenDelimiter);
@@ -198,9 +194,7 @@ internal static (slice<@string>, bool) splitToken(@string token) {
     return (parts, true);
 }
 
-} partial class jwtᴛParser {
-
-public static (slice<byte>, error) DecodeSegment(this ref Parser p, @string seg) {
+internal static (slice<byte>, error) DecodeSegment⁔(/*this*/ ref Parser p, @string seg) {
     var encoding = base64.RawURLEncoding;
 
     if (p.decodePaddingAllowed) {
@@ -216,16 +210,14 @@ public static (slice<byte>, error) DecodeSegment(this ref Parser p, @string seg)
     return encoding.DecodeString(seg);
 }
 
-} partial class jwt_package {
-
-public static (ж<Token>, error) Parse(@string tokenString, Func<ж<Token>, (any, error)> keyFunc, params Span<Action<ж<Parser>>> optionsʗp) {
-    var options = optionsʗp.sslice();
+public static (ж<Token>, error) Parse(@string tokenString, Keyfunc keyFunc, params ꓸꓸꓸParserOption optionsʗp) {
+    var options = optionsʗp;
 
     return NewParser(options.ꓸꓸꓸ).Parse(tokenString, keyFunc);
 }
 
-public static (ж<Token>, error) ParseWithClaims(@string tokenString, Claims claims, Func<ж<Token>, (any, error)> keyFunc, params Span<Action<ж<Parser>>> optionsʗp) {
-    var options = optionsʗp.sslice();
+public static (ж<Token>, error) ParseWithClaims(@string tokenString, Claims claims, Keyfunc keyFunc, params ꓸꓸꓸParserOption optionsʗp) {
+    var options = optionsʗp;
 
     return NewParser(options.ꓸꓸꓸ).ParseWithClaims(tokenString, claims, keyFunc);
 }

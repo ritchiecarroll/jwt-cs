@@ -1,4 +1,4 @@
-namespace go.github.com.golang_jwt.jwt;
+namespace go.github.com.golang_jwt.jwt.v5;
 
 using crypto = crypto_package;
 using ed25519 = go.crypto.ed25519_package;
@@ -6,7 +6,6 @@ using rand = go.crypto.rand_package;
 using errors = errors_package;
 using go.crypto;
 using io = io_package;
-using static jwt_package;
 
 partial class jwt_package {
 
@@ -17,18 +16,16 @@ partial struct SigningMethodEd25519 {
 
 public static ж<SigningMethodEd25519> SigningMethodEdDSA;
 
-[GoInit] internal static void initΔ1() {
+internal static void initΔ1() {
     SigningMethodEdDSA = Ꮡ(new SigningMethodEd25519());
-    RegisterSigningMethod(SigningMethodEdDSA.Alg(), () => new SigningMethodEd25519жSigningMethod(SigningMethodEdDSA));
+    RegisterSigningMethod(SigningMethodEdDSA.Alg(), [GoFunc("init.1.func1")] () => new SigningMethodEd25519жSigningMethod(SigningMethodEdDSA));
 }
 
-} partial class jwtᴛSigningMethodEd25519 {
-
-public static @string Alg(this ref SigningMethodEd25519 m) {
+internal static @string Alg⁔(/*this*/ ref SigningMethodEd25519 m) {
     return "EdDSA";
 }
 
-public static error Verify(this ref SigningMethodEd25519 m, @string signingString, slice<byte> sig, any key) {
+internal static error Verify⁔(/*this*/ ref SigningMethodEd25519 m, @string signingString, slice<byte> sig, any key) {
     ed25519.PublicKey ed25519Key = default;
     bool ok = default;
 
@@ -47,7 +44,7 @@ public static error Verify(this ref SigningMethodEd25519 m, @string signingStrin
     return default;
 }
 
-public static (slice<byte>, error) Sign(this ref SigningMethodEd25519 m, @string signingString, any key) {
+internal static partial (slice<byte>, error) Sign⁔(/*this*/ ref SigningMethodEd25519 m, @string signingString, any key) {
     crypto.Signer ed25519Key = default;
     bool ok = default;
 
@@ -67,4 +64,4 @@ public static (slice<byte>, error) Sign(this ref SigningMethodEd25519 m, @string
     return (sig, default);
 }
 
-} // end jwtᴛSigningMethodEd25519
+} // end jwt_package

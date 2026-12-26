@@ -10,10 +10,14 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using http = go.net.http_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.golang_jwt.jwt.v5.request_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -62,12 +66,15 @@ using static go.github.com.golang_jwt.jwt.v5.request_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/request/extractor.go", "extractor.cs", "AAoWAAkcpIKCpgAIEKSWgoK4AAgMhIKCgoKmAAsUgoKUAAoSooaClA==")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/request/extractor.go", "extractor.cs", "AAkWAAccpIKCpgAEEKSWgoK4zISCgoKCpgAHFIKClAAGEqKGgpQ=")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/request/oauth2.go", "oauth2.cs", "AAcQhIKUqs4=")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/request/request.go", "request.cs", "AAketJaCqIKUgqiCgqisggALGoKCuqKC", "60-62:1;67-69:1")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/request/request.go", "request.cs", "AAoetJaCqIKUgqiCgqisggALGoKCuqKC", "60-62:1;67-69:1")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.golang_jwt.jwt.v5;
+
+using static go.github.com.golang_jwt.jwt.v5.request_package;
+using http = go.net.http_package;
 
 [GoPackage("request", ImportPath = "github.com/golang-jwt/jwt/v5/request")]
 public static partial class request_package
@@ -96,7 +103,7 @@ public static partial class request_package
 
     // <ImportInitializers>
     [GoInit] internal static void initᴛᴛimportꓸerrors() => builtin.initPackage(typeof(errors_package));
-    [GoInit] internal static void initᴛᴛimportꓸgithub_comꓸgolang_jwtꓸjwtꓸv5() => builtin.initPackage(typeof(go.github.com.golang_jwt.jwt.jwt_package));
+    [GoInit] internal static void initᴛᴛimportꓸgithub_comꓸgolang_jwtꓸjwtꓸv5() => builtin.initPackage(typeof(go.github.com.golang_jwt.jwt.v5.jwt_package));
     [GoInit] internal static void initᴛᴛimportꓸnetꓸhttp() => builtin.initPackage(typeof(net.http_package));
     [GoInit] internal static void initᴛᴛimportꓸstrings() => builtin.initPackage(typeof(strings_package));
     // </ImportInitializers>
@@ -109,9 +116,31 @@ public static partial class request_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(request_package.ArgumentExtractor)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class requestᴛArgumentExtractor;
-[GoMethodHost(typeof(request_package.BearerExtractor)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class requestᴛBearerExtractor;
-[GoMethodHost(typeof(request_package.HeaderExtractor)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class requestᴛHeaderExtractor;
-[GoMethodHost(typeof(request_package.MultiExtractor)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class requestᴛMultiExtractor;
-[GoMethodHost(typeof(request_package.PostExtractionFilter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class requestᴛPostExtractionFilter;
+[GoMethodHost(typeof(request_package.ArgumentExtractor)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class requestᴛArgumentExtractor;
+[GoMethodHost(typeof(request_package.BearerExtractor)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class requestᴛBearerExtractor;
+[GoMethodHost(typeof(request_package.HeaderExtractor)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class requestᴛHeaderExtractor;
+[GoMethodHost(typeof(request_package.MultiExtractor)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class requestᴛMultiExtractor;
+[GoMethodHost(typeof(request_package.PostExtractionFilter)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class requestᴛPostExtractionFilter;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class requestᴛArgumentExtractor {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) ExtractToken(this ArgumentExtractor e, ж<http.Request> Ꮡreq) => request_package.ExtractToken⁔(e, Ꮡreq);
+}
+partial class requestᴛBearerExtractor {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) ExtractToken(this BearerExtractor e, ж<http.Request> Ꮡreq) => request_package.ExtractToken⁔(e, Ꮡreq);
+}
+partial class requestᴛHeaderExtractor {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) ExtractToken(this HeaderExtractor e, ж<http.Request> Ꮡreq) => request_package.ExtractToken⁔(e, Ꮡreq);
+}
+partial class requestᴛMultiExtractor {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) ExtractToken(this MultiExtractor e, ж<http.Request> Ꮡreq) => request_package.ExtractToken⁔(e, Ꮡreq);
+}
+partial class requestᴛPostExtractionFilter {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) ExtractToken(this ref PostExtractionFilter e, ж<http.Request> Ꮡreq) => request_package.ExtractToken⁔(ref e, Ꮡreq);
+}
+// </MethodForwarders>

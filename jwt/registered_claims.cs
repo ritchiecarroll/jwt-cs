@@ -1,6 +1,4 @@
-namespace go.github.com.golang_jwt.jwt;
-
-using static jwt_package;
+namespace go.github.com.golang_jwt.jwt.v5;
 
 partial class jwt_package {
 
@@ -14,30 +12,28 @@ partial struct RegisteredClaims {
     public @string ID; /*`json:"jti,omitempty"`*/
 }
 
-} partial class jwtᴛRegisteredClaims {
-
-public static (ж<NumericDate>, error) GetExpirationTime(this RegisteredClaims c) {
+internal static (ж<NumericDate>, error) GetExpirationTime⁔(/*this*/ RegisteredClaims c) {
     return (c.ExpiresAt, default);
 }
 
-public static (ж<NumericDate>, error) GetNotBefore(this RegisteredClaims c) {
+internal static (ж<NumericDate>, error) GetNotBefore⁔(/*this*/ RegisteredClaims c) {
     return (c.NotBefore, default);
 }
 
-public static (ж<NumericDate>, error) GetIssuedAt(this RegisteredClaims c) {
+internal static (ж<NumericDate>, error) GetIssuedAt⁔(/*this*/ RegisteredClaims c) {
     return (c.IssuedAt, default);
 }
 
-public static (ClaimStrings, error) GetAudience(this RegisteredClaims c) {
+internal static (ClaimStrings, error) GetAudience⁔(/*this*/ RegisteredClaims c) {
     return (c.Audience, default);
 }
 
-public static (@string, error) GetIssuer(this RegisteredClaims c) {
+internal static (@string, error) GetIssuer⁔(/*this*/ RegisteredClaims c) {
     return (c.Issuer, default);
 }
 
-public static (@string, error) GetSubject(this RegisteredClaims c) {
+internal static (@string, error) GetSubject⁔(/*this*/ RegisteredClaims c) {
     return (c.Subject, default);
 }
 
-} // end jwtᴛRegisteredClaims
+} // end jwt_package

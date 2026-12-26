@@ -1,11 +1,10 @@
-namespace go.github.com.golang_jwt.jwt;
+namespace go.github.com.golang_jwt.jwt.v5;
 
 using crypto = crypto_package;
 using hmac = go.crypto.hmac_package;
 using errors = errors_package;
 using go.crypto;
 using hash = hash_package;
-using static jwt_package;
 
 partial class jwt_package {
 
@@ -19,24 +18,22 @@ public static ж<SigningMethodHMAC> SigningMethodHS384;
 public static ж<SigningMethodHMAC> SigningMethodHS512;
 public static error ErrSignatureInvalid = errors.New("signature is invalid");
 
-[GoInit] internal static void initΔ2() {
+internal static void initΔ2() {
     SigningMethodHS256 = Ꮡ(new SigningMethodHMAC("HS256", crypto.SHA256));
-    RegisterSigningMethod(SigningMethodHS256.Alg(), () => new SigningMethodHMACжSigningMethod(SigningMethodHS256));
+    RegisterSigningMethod(SigningMethodHS256.Alg(), [GoFunc("init.2.func1")] () => new SigningMethodHMACжSigningMethod(SigningMethodHS256));
 
     SigningMethodHS384 = Ꮡ(new SigningMethodHMAC("HS384", crypto.SHA384));
-    RegisterSigningMethod(SigningMethodHS384.Alg(), () => new SigningMethodHMACжSigningMethod(SigningMethodHS384));
+    RegisterSigningMethod(SigningMethodHS384.Alg(), [GoFunc("init.2.func2")] () => new SigningMethodHMACжSigningMethod(SigningMethodHS384));
 
     SigningMethodHS512 = Ꮡ(new SigningMethodHMAC("HS512", crypto.SHA512));
-    RegisterSigningMethod(SigningMethodHS512.Alg(), () => new SigningMethodHMACжSigningMethod(SigningMethodHS512));
+    RegisterSigningMethod(SigningMethodHS512.Alg(), [GoFunc("init.2.func3")] () => new SigningMethodHMACжSigningMethod(SigningMethodHS512));
 }
 
-} partial class jwtᴛSigningMethodHMAC {
-
-public static @string Alg(this ref SigningMethodHMAC m) {
+internal static @string Alg⁔(/*this*/ ref SigningMethodHMAC m) {
     return m.Name;
 }
 
-public static error Verify(this ж<SigningMethodHMAC> Ꮡm, @string signingString, slice<byte> sig, any key) {
+internal static partial error Verify⁔(/*this*/ ж<SigningMethodHMAC> Ꮡm, @string signingString, slice<byte> sig, any key) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     var (keyBytes, ok) = key._<slice<byte>>(ᐧ);
@@ -58,7 +55,7 @@ public static error Verify(this ж<SigningMethodHMAC> Ꮡm, @string signingStrin
     return default;
 }
 
-public static (slice<byte>, error) Sign(this ж<SigningMethodHMAC> Ꮡm, @string signingString, any key) {
+internal static partial (slice<byte>, error) Sign⁔(/*this*/ ж<SigningMethodHMAC> Ꮡm, @string signingString, any key) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     {
@@ -78,4 +75,4 @@ public static (slice<byte>, error) Sign(this ж<SigningMethodHMAC> Ꮡm, @string
     return (default, newError("HMAC sign expects []byte", ErrInvalidKeyType));
 }
 
-} // end jwtᴛSigningMethodHMAC
+} // end jwt_package

@@ -1,4 +1,4 @@
-namespace go.github.com.golang_jwt.jwt;
+namespace go.github.com.golang_jwt.jwt.v5;
 
 using crypto = crypto_package;
 using rand = go.crypto.rand_package;
@@ -6,7 +6,6 @@ using rsa = go.crypto.rsa_package;
 using go.crypto;
 using hash = hash_package;
 using io = io_package;
-using static jwt_package;
 
 partial class jwt_package {
 
@@ -20,7 +19,7 @@ public static ж<SigningMethodRSAPSS> SigningMethodPS256;
 public static ж<SigningMethodRSAPSS> SigningMethodPS384;
 public static ж<SigningMethodRSAPSS> SigningMethodPS512;
 
-[GoInit] internal static void initΔ5() {
+internal static void initΔ5() {
     SigningMethodPS256 = Ꮡ(new SigningMethodRSAPSS(
         SigningMethodRSA: Ꮡ(new SigningMethodRSA(
             Name: "PS256",
@@ -33,7 +32,7 @@ public static ж<SigningMethodRSAPSS> SigningMethodPS512;
             SaltLength: rsa.PSSSaltLengthAuto
         ))
     ));
-    RegisterSigningMethod(SigningMethodPS256.Alg(), () => new SigningMethodRSAPSSжSigningMethod(SigningMethodPS256));
+    RegisterSigningMethod(SigningMethodPS256.Alg(), [GoFunc("init.5.func1")] () => new SigningMethodRSAPSSжSigningMethod(SigningMethodPS256));
 
     SigningMethodPS384 = Ꮡ(new SigningMethodRSAPSS(
         SigningMethodRSA: Ꮡ(new SigningMethodRSA(
@@ -47,7 +46,7 @@ public static ж<SigningMethodRSAPSS> SigningMethodPS512;
             SaltLength: rsa.PSSSaltLengthAuto
         ))
     ));
-    RegisterSigningMethod(SigningMethodPS384.Alg(), () => new SigningMethodRSAPSSжSigningMethod(SigningMethodPS384));
+    RegisterSigningMethod(SigningMethodPS384.Alg(), [GoFunc("init.5.func2")] () => new SigningMethodRSAPSSжSigningMethod(SigningMethodPS384));
 
     SigningMethodPS512 = Ꮡ(new SigningMethodRSAPSS(
         SigningMethodRSA: Ꮡ(new SigningMethodRSA(
@@ -61,12 +60,10 @@ public static ж<SigningMethodRSAPSS> SigningMethodPS512;
             SaltLength: rsa.PSSSaltLengthAuto
         ))
     ));
-    RegisterSigningMethod(SigningMethodPS512.Alg(), () => new SigningMethodRSAPSSжSigningMethod(SigningMethodPS512));
+    RegisterSigningMethod(SigningMethodPS512.Alg(), [GoFunc("init.5.func3")] () => new SigningMethodRSAPSSжSigningMethod(SigningMethodPS512));
 }
 
-} partial class jwtᴛSigningMethodRSAPSS {
-
-public static error Verify(this ref SigningMethodRSAPSS m, @string signingString, slice<byte> sig, any key) {
+internal static error Verify⁔(/*this*/ ref SigningMethodRSAPSS m, @string signingString, slice<byte> sig, any key) {
     ж<rsa.PublicKey> rsaKey = default;
     switch (key.type()) {
     case ж<rsa.PublicKey> k: {
@@ -89,10 +86,11 @@ public static error Verify(this ref SigningMethodRSAPSS m, @string signingString
         opts = m.VerifyOptions;
     }
 
-    return rsa.VerifyPSS(rsaKey, m.Hash, hasher.Sum(default), sig, opts);
+    var evalᴛ1 = hasher.Sum(default);
+    return rsa.VerifyPSS(rsaKey, m.Hash, evalᴛ1, sig, opts);
 }
 
-public static (slice<byte>, error) Sign(this ref SigningMethodRSAPSS m, @string signingString, any key) {
+internal static (slice<byte>, error) Sign⁔(/*this*/ ref SigningMethodRSAPSS m, @string signingString, any key) {
     ж<rsa.PrivateKey> rsaKey = default;
 
     switch (key.type()) {
@@ -112,11 +110,12 @@ public static (slice<byte>, error) Sign(this ref SigningMethodRSAPSS m, @string 
     var hasher = m.Hash.New();
     hasher.Write(slice<byte>(signingString));
 
-    var (sigBytes, err) = rsa.SignPSS(rand.Reader, rsaKey, m.Hash, hasher.Sum(default), m.Options); if (err == nil) {
+    var evalᴛ1 = hasher.Sum(default);
+    var (sigBytes, err) = rsa.SignPSS(rand.Reader, rsaKey, m.Hash, evalᴛ1, m.Options); if (err == nil) {
         return (sigBytes, default);
     } else {
         return (default, err);
     }
 }
 
-} // end jwtᴛSigningMethodRSAPSS
+} // end jwt_package

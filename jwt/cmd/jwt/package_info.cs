@@ -45,7 +45,7 @@ using static go.main_package;
 
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
-[assembly: GoFieldAccess(typeof(go.github.com.golang_jwt.jwt.jwt_package.Token))]
+[assembly: GoFieldAccess(typeof(go.github.com.golang_jwt.jwt.v5.jwt_package.Token))]
 
 // Go source positions are recorded here, one `GoPositionMap` attribute per converted
 // source file in this compilation, so that `runtime.Caller` and the tracebacks built on it
@@ -55,7 +55,7 @@ using static go.main_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/cmd/jwt/main.go", "main.cs", "ABU0goKCgoKGgoKWhIKWgoKCqJiCgrqClKSkpILKwoKmgpS0pIKClIKSxuiCgpSClKaCpqqEgoKogoKogoKUgoKUlLS0pMqCqIKCqIKmqoSCgoKCqIKCqIKCuoKClIKCuoKCqJaCgriUgoKUgoLGgoKUgoLGgoKUgoLIgoKUlKiEgoKogoKmgoKogoKmgoKmpoKmgqaCpoKmgoKUgoKCgoKUppTqgoKmgoKClII=", "45-49:1;95-97:1;136-154:1", "", "", "", "93:25,94:17")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/cmd/jwt/main.go", "main.cs", "ABQ0goKCgoKGgoKWhIKWgoKCqJiCgrqClKSkpILKgoKmgpS0pIKClIKS1qiCgpSClKaCpqqEgoKogoKogoKUgoKUlLS0pMqCqIKCqIKmqoSCgoKCqIKCqIKCuoKClIKCuoKCqJaCgriUgoKUgoLGgoKUgoLGgoKUgoLIgoKUlKiEgoKogoKmgoKogoKmgoKmpoKmgqaCpoKmgoKUgoKCgoKUppTKgoKmgoKClII=", "45-49:1;95-97:1;136-154:1", "", "", "", "88:48,89:13")]
 // </GoSourcePositionMaps>
 
 namespace go;
@@ -73,6 +73,14 @@ public static partial class main_package
     public partial struct ArgList {}
     // </TypeAccessibility>
 
+    // Go initializes the packages of a program, then runs main. This program's packages initialize from
+    // ᴛᴛinit (package_init.cs), which the entry point runs before main, outside every
+    // module initializer. Registering it here, first, tells the imported packages that it will.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛprogram() => builtin.initProgram(ᴛᴛinit);
+    // </PackageInitializers>
+
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
     // yet, so each import that initializes anything is forced below: once per assembly, and
@@ -84,7 +92,7 @@ public static partial class main_package
     [GoInit] internal static void initᴛᴛimportꓸerrors() => builtin.initPackage(typeof(errors_package));
     [GoInit] internal static void initᴛᴛimportꓸflag() => builtin.initPackage(typeof(flag_package));
     [GoInit] internal static void initᴛᴛimportꓸfmt() => builtin.initPackage(typeof(fmt_package));
-    [GoInit] internal static void initᴛᴛimportꓸgithub_comꓸgolang_jwtꓸjwtꓸv5() => builtin.initPackage(typeof(github.com.golang_jwt.jwt.jwt_package));
+    [GoInit] internal static void initᴛᴛimportꓸgithub_comꓸgolang_jwtꓸjwtꓸv5() => builtin.initPackage(typeof(github.com.golang_jwt.jwt.v5.jwt_package));
     [GoInit] internal static void initᴛᴛimportꓸio() => builtin.initPackage(typeof(io_package));
     [GoInit] internal static void initᴛᴛimportꓸos() => builtin.initPackage(typeof(os_package));
     [GoInit] internal static void initᴛᴛimportꓸregexp() => builtin.initPackage(typeof(regexp_package));
@@ -92,13 +100,3 @@ public static partial class main_package
     [GoInit] internal static void initᴛᴛimportꓸstrings() => builtin.initPackage(typeof(strings_package));
     // </ImportInitializers>
 }
-
-// A Go method is an extension method on its receiver type. The methods of one type are
-// in a class of their own beside the package class, so that a method and a package-level
-// type, constant or variable can share a name as they do in Go. Each class is declared
-// below with the type it holds the methods of; its blocks are in the converted sources,
-// in Go's declaration order.
-
-// <MethodHolders>
-[GoMethodHost(typeof(main_package.ArgList)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class mainᴛArgList;
-// </MethodHolders>

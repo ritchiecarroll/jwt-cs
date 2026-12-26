@@ -3,14 +3,14 @@ namespace go.github.com.golang_jwt.jwt.v5;
 using crypto = crypto_package;
 using rsa = go.crypto.rsa_package;
 using os = os_package;
-using jwt = go.github.com.golang_jwt.jwt.jwt_package;
+using jwt = go.github.com.golang_jwt.jwt.v5.jwt_package;
 using ecdsa = go.crypto.ecdsa_package;
 using go.crypto;
-using go.github.com.golang_jwt.jwt;
+using go.github.com.golang_jwt.jwt.v5;
 
 partial class test_package {
 
-public static ж<rsa.PrivateKey> LoadRSAPrivateKeyFromDisk(@string location) {
+public static partial ж<rsa.PrivateKey> LoadRSAPrivateKeyFromDisk(@string location) {
     var (keyData, e) = os.ReadFile(location);
     if (e != nil) {
         throw panic(e.Error());
@@ -22,7 +22,7 @@ public static ж<rsa.PrivateKey> LoadRSAPrivateKeyFromDisk(@string location) {
     return key;
 }
 
-public static ж<rsa.PublicKey> LoadRSAPublicKeyFromDisk(@string location) {
+public static partial ж<rsa.PublicKey> LoadRSAPublicKeyFromDisk(@string location) {
     var (keyData, e) = os.ReadFile(location);
     if (e != nil) {
         throw panic(e.Error());
@@ -34,7 +34,7 @@ public static ж<rsa.PublicKey> LoadRSAPublicKeyFromDisk(@string location) {
     return key;
 }
 
-public static @string MakeSampleToken(jwt.Claims c, jwt.SigningMethod method, any key) {
+public static partial @string MakeSampleToken(jwt.Claims c, jwt.SigningMethod method, any key) {
     var token = jwt.NewWithClaims(method, c);
     var (s, e) = token.SignedString(key);
 
@@ -45,7 +45,7 @@ public static @string MakeSampleToken(jwt.Claims c, jwt.SigningMethod method, an
     return s;
 }
 
-public static cryptoꓸPrivateKey LoadECPrivateKeyFromDisk(@string location) {
+public static partial cryptoꓸPrivateKey LoadECPrivateKeyFromDisk(@string location) {
     var (keyData, e) = os.ReadFile(location);
     if (e != nil) {
         throw panic(e.Error());
@@ -57,7 +57,7 @@ public static cryptoꓸPrivateKey LoadECPrivateKeyFromDisk(@string location) {
     return key.OrTypedNil();
 }
 
-public static cryptoꓸPublicKey LoadECPublicKeyFromDisk(@string location) {
+public static partial cryptoꓸPublicKey LoadECPublicKeyFromDisk(@string location) {
     var (keyData, e) = os.ReadFile(location);
     if (e != nil) {
         throw panic(e.Error());

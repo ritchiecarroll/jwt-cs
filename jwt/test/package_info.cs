@@ -77,7 +77,7 @@ public static partial class test_package
     // <ImportInitializers>
     [GoInit] internal static void initᴛᴛimportꓸcrypto() => builtin.initPackage(typeof(crypto_package));
     [GoInit] internal static void initᴛᴛimportꓸcryptoꓸrsa() => builtin.initPackage(typeof(go.crypto.rsa_package));
-    [GoInit] internal static void initᴛᴛimportꓸgithub_comꓸgolang_jwtꓸjwtꓸv5() => builtin.initPackage(typeof(go.github.com.golang_jwt.jwt.jwt_package));
+    [GoInit] internal static void initᴛᴛimportꓸgithub_comꓸgolang_jwtꓸjwtꓸv5() => builtin.initPackage(typeof(go.github.com.golang_jwt.jwt.v5.jwt_package));
     [GoInit] internal static void initᴛᴛimportꓸos() => builtin.initPackage(typeof(os_package));
     // </ImportInitializers>
 }

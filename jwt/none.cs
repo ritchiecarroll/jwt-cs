@@ -1,6 +1,4 @@
-namespace go.github.com.golang_jwt.jwt;
-
-using static jwt_package;
+namespace go.github.com.golang_jwt.jwt.v5;
 
 partial class jwt_package {
 
@@ -14,20 +12,18 @@ public partial struct signingMethodNone {
 }
 public partial struct unsafeNoneMagicConstant /*@string*/;
 
-[GoInit] internal static void initΔ3() {
+internal static void initΔ3() {
     SigningMethodNone = Ꮡ(new signingMethodNone());
     NoneSignatureTypeDisallowedError = newError("'none' signature type is not allowed", ErrTokenUnverifiable);
 
-    RegisterSigningMethod(SigningMethodNone.Alg(), () => new signingMethodNoneжSigningMethod(SigningMethodNone));
+    RegisterSigningMethod(SigningMethodNone.Alg(), [GoFunc("init.3.func1")] () => new signingMethodNoneжSigningMethod(SigningMethodNone));
 }
 
-} partial class jwtᴛsigningMethodNone {
-
-public static @string Alg(this ref signingMethodNone m) {
+internal static @string Alg⁔(/*this*/ ref signingMethodNone m) {
     return "none";
 }
 
-public static error /*err*/ Verify(this ref signingMethodNone m, @string signingString, slice<byte> sig, any key) {
+internal static error /*err*/ Verify⁔(/*this*/ ref signingMethodNone m, @string signingString, slice<byte> sig, any key) {
     var (_, ok) = key._<unsafeNoneMagicConstant>(ᐧ); if (!ok) {
         return NoneSignatureTypeDisallowedError;
     }
@@ -38,7 +34,7 @@ public static error /*err*/ Verify(this ref signingMethodNone m, @string signing
     return default;
 }
 
-public static (slice<byte>, error) Sign(this ref signingMethodNone m, @string signingString, any key) {
+internal static (slice<byte>, error) Sign⁔(/*this*/ ref signingMethodNone m, @string signingString, any key) {
     var (_, ok) = key._<unsafeNoneMagicConstant>(ᐧ); if (ok) {
         return (slice<byte>([]), default);
     }
@@ -46,4 +42,4 @@ public static (slice<byte>, error) Sign(this ref signingMethodNone m, @string si
     return (default, NoneSignatureTypeDisallowedError);
 }
 
-} // end jwtᴛsigningMethodNone
+} // end jwt_package

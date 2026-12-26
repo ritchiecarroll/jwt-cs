@@ -1,4 +1,4 @@
-namespace go.github.com.golang_jwt.jwt;
+namespace go.github.com.golang_jwt.jwt.v5;
 
 using crypto = crypto_package;
 using ecdsa = go.crypto.ecdsa_package;
@@ -10,7 +10,6 @@ using go.crypto;
 using go.math;
 using hash = hash_package;
 using io = io_package;
-using static jwt_package;
 
 partial class jwt_package {
 
@@ -27,24 +26,22 @@ public static ж<SigningMethodECDSA> SigningMethodES256;
 public static ж<SigningMethodECDSA> SigningMethodES384;
 public static ж<SigningMethodECDSA> SigningMethodES512;
 
-[GoInit] internal static void init() {
+internal static void init() {
     SigningMethodES256 = Ꮡ(new SigningMethodECDSA("ES256", crypto.SHA256, 32, 256));
-    RegisterSigningMethod(SigningMethodES256.Alg(), () => new SigningMethodECDSAжSigningMethod(SigningMethodES256));
+    RegisterSigningMethod(SigningMethodES256.Alg(), [GoFunc("init.0.func1")] () => new SigningMethodECDSAжSigningMethod(SigningMethodES256));
 
     SigningMethodES384 = Ꮡ(new SigningMethodECDSA("ES384", crypto.SHA384, 48, 384));
-    RegisterSigningMethod(SigningMethodES384.Alg(), () => new SigningMethodECDSAжSigningMethod(SigningMethodES384));
+    RegisterSigningMethod(SigningMethodES384.Alg(), [GoFunc("init.0.func2")] () => new SigningMethodECDSAжSigningMethod(SigningMethodES384));
 
     SigningMethodES512 = Ꮡ(new SigningMethodECDSA("ES512", crypto.SHA512, 66, 521));
-    RegisterSigningMethod(SigningMethodES512.Alg(), () => new SigningMethodECDSAжSigningMethod(SigningMethodES512));
+    RegisterSigningMethod(SigningMethodES512.Alg(), [GoFunc("init.0.func3")] () => new SigningMethodECDSAжSigningMethod(SigningMethodES512));
 }
 
-} partial class jwtᴛSigningMethodECDSA {
-
-public static @string Alg(this ref SigningMethodECDSA m) {
+internal static @string Alg⁔(/*this*/ ref SigningMethodECDSA m) {
     return m.Name;
 }
 
-public static error Verify(this ref SigningMethodECDSA m, @string signingString, slice<byte> sig, any key) {
+internal static error Verify⁔(/*this*/ ref SigningMethodECDSA m, @string signingString, slice<byte> sig, any key) {
     ж<ecdsa.PublicKey> ecdsaKey = default;
     switch (key.type()) {
     case ж<ecdsa.PublicKey> k: {
@@ -76,7 +73,7 @@ public static error Verify(this ref SigningMethodECDSA m, @string signingString,
     return ErrECDSAVerification;
 }
 
-public static (slice<byte>, error) Sign(this ref SigningMethodECDSA m, @string signingString, any key) {
+internal static (slice<byte>, error) Sign⁔(/*this*/ ref SigningMethodECDSA m, @string signingString, any key) {
     ж<ecdsa.PrivateKey> ecdsaKey = default;
     switch (key.type()) {
     case ж<ecdsa.PrivateKey> k: {
@@ -95,7 +92,8 @@ public static (slice<byte>, error) Sign(this ref SigningMethodECDSA m, @string s
     var hasher = m.Hash.New();
     hasher.Write(slice<byte>(signingString));
 
-    var (r, s, err) = ecdsa.Sign(rand.Reader, ecdsaKey, hasher.Sum(default)); if (err == nil) {
+    var evalᴛ1 = hasher.Sum(default);
+    var (r, s, err) = ecdsa.Sign(rand.Reader, ecdsaKey, evalᴛ1); if (err == nil) {
         nint curveBits = ecdsaKey.Curve.Params().BitSize;
 
         if (m.CurveBits != curveBits) {
@@ -117,4 +115,4 @@ public static (slice<byte>, error) Sign(this ref SigningMethodECDSA m, @string s
     }
 }
 
-} // end jwtᴛSigningMethodECDSA
+} // end jwt_package

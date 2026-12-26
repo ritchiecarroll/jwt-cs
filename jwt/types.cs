@@ -1,4 +1,4 @@
-namespace go.github.com.golang_jwt.jwt;
+namespace go.github.com.golang_jwt.jwt.v5;
 
 using json = encoding.json_package;
 using fmt = fmt_package;
@@ -6,7 +6,6 @@ using math = math_package;
 using strconv = strconv_package;
 using time = time_package;
 using encoding;
-using static jwt_package;
 
 partial class jwt_package {
 
@@ -29,9 +28,7 @@ internal static ж<NumericDate> newNumericDateFromSeconds(float64 f) {
     return NewNumericDate(time.Unix((int64)round, (int64)(frac * 1e9D)));
 }
 
-} partial class jwtᴛNumericDate {
-
-public static (slice<byte> b, error err) MarshalJSON(this NumericDate date) {
+internal static (slice<byte> b, error err) MarshalJSON⁔(/*this*/ NumericDate date) {
     nint prec = default;
     if (TimePrecision < time.Second) {
         prec = (nint)math.Log10((float64)time.Second / (float64)TimePrecision);
@@ -46,7 +43,7 @@ public static (slice<byte> b, error err) MarshalJSON(this NumericDate date) {
     return (output, default);
 }
 
-public static error /*err*/ UnmarshalJSON(this ref NumericDate date, slice<byte> b) {
+internal static error /*err*/ UnmarshalJSON⁔(/*this*/ ref NumericDate date, slice<byte> b) {
     error err = default;
 
     ref var number = ref heap(new json.Number(), out var Ꮡnumber);
@@ -66,13 +63,9 @@ public static error /*err*/ UnmarshalJSON(this ref NumericDate date, slice<byte>
     return default;
 }
 
-} partial class jwt_package {
-
 partial struct ClaimStrings /*[]@string*/;
 
-} partial class jwtᴛClaimStrings {
-
-public static error /*err*/ UnmarshalJSON(this ref ClaimStrings s, slice<byte> data) {
+internal static error /*err*/ UnmarshalJSON⁔(/*this*/ ref ClaimStrings s, slice<byte> data) {
     error err = default;
 
     ref var value = ref heap<any>(out var Ꮡvalue);
@@ -115,7 +108,7 @@ public static error /*err*/ UnmarshalJSON(this ref ClaimStrings s, slice<byte> d
     return err;
 }
 
-public static (slice<byte> b, error err) MarshalJSON(this ClaimStrings s) {
+internal static (slice<byte> b, error err) MarshalJSON⁔(/*this*/ ClaimStrings s) {
     if (len(s) == 1 && !MarshalSingleStringAsArray) {
         return json.Marshal(s[0]);
     }
@@ -123,4 +116,4 @@ public static (slice<byte> b, error err) MarshalJSON(this ClaimStrings s) {
     return json.Marshal((slice<@string>)s);
 }
 
-} // end jwtᴛClaimStrings
+} // end jwt_package

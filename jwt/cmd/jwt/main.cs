@@ -9,13 +9,12 @@ using os = os_package;
 using Δregexp = regexp_package;
 using sort = sort_package;
 using strings = strings_package;
-using jwt = github.com.golang_jwt.jwt.jwt_package;
+using jwt = github.com.golang_jwt.jwt.v5.jwt_package;
 using ecdsa = crypto.ecdsa_package;
 using encoding;
-using github.com.golang_jwt.jwt;
+using github.com.golang_jwt.jwt.v5;
 using rsa = crypto.rsa_package;
 using Δcrypto = crypto_package;
-using static main_package;
 
 partial class main_package {
 
@@ -33,7 +32,7 @@ internal static void main() {
     flag.Var(flagClaims, "claim", "add additional claims. may be used more than once");
     flag.Var(flagHead, "header", "add additional header params. may be used more than once");
 
-    flag.Usage = () => {
+    flag.Usage = [GoFunc("main.func1")] () => {
         fmt.Fprintf(new os.FileжWriter(os.Stderr), "Usage of %s:\n"u8, os.Args[0]);
         fmt.Fprintf(new os.FileжWriter(os.Stderr), "  One of the following flags is required: sign, verify or show\n"u8);
         flag.PrintDefaults();
@@ -65,43 +64,36 @@ internal static error start() {
 
 }
 
-internal static (slice<byte>, error retErr) loadData(@string p) {
-    slice<byte> _ᴛ1 = default;
-    error retErr = default;
-    GoFrame ᒐ = default;
-    try {
-        if (p == ""u8) {
-            (_ᴛ1, retErr) = (default, fmt.Errorf("no path specified"u8)); goto ᒐdone;
-        }
-
-        Δio.Reader rdr = default;
-        switch (ᐧ) {
-        case {} when p == "-"u8: {
-            rdr = new os_FileжReader(os.Stdin);
-            break;
-        }
-        case {} when p == "+"u8: {
-            (_ᴛ1, retErr) = (slice<byte>("{}"u8), default); goto ᒐdone;
-        }
-        default: {
-            var (f, err) = os.Open(p);
-            if (err != nil) {
-                (_ᴛ1, retErr) = (default, err); goto ᒐdone;
-            }
-            rdr = new os_FileжReader(f);
-            var fʗ1 = f;
-            defer(() => {
-                retErr = errors.Join(retErr, fʗ1.Close());
-            }, ref ᒐ);
-            break;
-        }}
-
-        (_ᴛ1, retErr) = Δio.ReadAll(rdr);
+internal static (slice<byte>, error retErr) loadData(@string p) { slice<byte> _ᴛ1 = default; error retErr = default; GoFrame ᒐ = default; try {
+    if (p == ""u8) {
+        (_ᴛ1, retErr) = (default, fmt.Errorf("no path specified"u8)); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (_ᴛ1, retErr);
-}
+
+    Δio.Reader rdr = default;
+    switch (ᐧ) {
+    case {} when p == "-"u8: {
+        rdr = new os_FileжReader(os.Stdin);
+        break;
+    }
+    case {} when p == "+"u8: {
+        (_ᴛ1, retErr) = (slice<byte>("{}"u8), default); goto ᒐdone;
+    }
+    default: {
+        var (f, err) = os.Open(p);
+        if (err != nil) {
+            (_ᴛ1, retErr) = (default, err); goto ᒐdone;
+        }
+        rdr = new os_FileжReader(f);
+        var fʗ1 = f;
+        defer([GoFunc("loadData.func1")] () => {
+            var evalᴛ1 = fʗ1.Close();
+            retErr = errors.Join(retErr, evalᴛ1);
+        }, ref ᒐ);
+        break;
+    }}
+
+    (_ᴛ1, retErr) = Δio.ReadAll(rdr);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (_ᴛ1, retErr); }
 
 internal static error printJSON(any j) {
     slice<byte> @out = default;
@@ -131,7 +123,7 @@ internal static error verifyToken() {
         fmt.Fprintf(new os.FileжWriter(os.Stderr), "Token len: %v bytes\n"u8, len(tokData));
     }
 
-    (var token, err) = jwt.Parse((@string)tokData, (ж<jwt.Token> t) => {
+    (var token, err) = jwt.Parse((@string)tokData, [GoFunc("verifyToken.func1")] (ж<jwt.Token> t) => {
         if (isNone()) {
             return (jwt.UnsafeAllowNoneSignatureType, default);
         }
@@ -145,8 +137,8 @@ internal static error verifyToken() {
             return (ᴛ1.OrTypedNil(), ᴛ2);
         }
         case {} when isRs(): {
-            var (ᴛ1, ᴛ2) = jwt.ParseRSAPublicKeyFromPEM(data);
-            return (ᴛ1.OrTypedNil(), ᴛ2);
+            var (ᴛ3, ᴛ4) = jwt.ParseRSAPublicKeyFromPEM(data);
+            return (ᴛ3.OrTypedNil(), ᴛ4);
         }
         case {} when isEd(): {
             return jwt.ParseEdPublicKeyFromPEM(data);
@@ -325,8 +317,6 @@ internal static @string algHelp() {
 
 partial struct ArgList /*map[@string, @string]*/;
 
-} partial class mainᴛArgList {
-
 public static @string String(this ArgList l) {
     var (data, _) = json.Marshal(l);
     return (@string)data;
@@ -341,4 +331,4 @@ public static error Set(this ArgList l, @string arg) {
     return default;
 }
 
-} // end mainᴛArgList
+} // end main_package

@@ -12,10 +12,14 @@
 // <ImportedTypeAliases>
 global using cryptoꓸPrivateKey = object;
 global using cryptoꓸPublicKey = object;
+using time = go.time_package;
 // </ImportedTypeAliases>
 
 using go;
-using static go.github.com.golang_jwt.jwt.jwt_package;
+using static go.github.com.golang_jwt.jwt.v5.jwt_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -76,27 +80,30 @@ using static go.github.com.golang_jwt.jwt.jwt_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/ecdsa.go", "ecdsa.cs", "ABAaAAwmhIKagpqCyoKqhIKUxKaCpoKWgpSCloKmqoSClMSogqaCloKUgqaCgqyCgpSU", "35-37:1;41-43:2;47-49:3")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/ecdsa.go", "ecdsa.cs", "AA8aAAwmhIKagpqCqoKqhIKUxKaCpoKWgpSCloKmqoSClMSogqaClpKUgqaCgqyCgpSU", "35-37:1;41-43:2;47-49:3")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/ecdsa_utils.go", "ecdsa_utils.cs", "AAsWgpiCloKCqIKCgriCgoKmqIKWgoKogoKClLiCgoKm")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/ed25519.go", "ed25519.cs", "AAwWAAYYgoLKgqqCgpSCpoKogqaqgoKUgqaCrIKCpg==", "25-27:1")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/ed25519.go", "ed25519.cs", "AAsWAAYYgoKqgqqCgpSCpoKogqaqgoKUgqaCrIKCpg==", "25-27:1")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/ed25519_utils.go", "ed25519_utils.cs", "AAwYgpiCloKCqIKCpoKCgqaogpaCgqiCgqaCgoKm")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/errors.go", "errors.cs", "AAoUgoKCgoKCgoKCgoKCgoKCAAcUooKCpsqi7oIABCCygoKCgpSCpoKCpoI=")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/hmac.go", "hmac.cs", "ABMqloSCmoKagsqCAAIapIKCqIKskoKCqAACFqKAgoKmkpS2", "27-29:1;33-35:2;39-41:3", "73=crypto.Hash.New;97=crypto.Hash.New")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/map_claims.go", "map_claims.cs", "AA0agqiCqIKogqiCqIKsgoKCppSCpqSUpqqCgpS0tIKCgpTIrIKqgoKmgoKm")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/none.go", "none.cs", "ABAcgoKUyoKohoKWgqiogoKm", "18-20:1")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/parser.go", "parser.cs", "ABg+orqCpsqCAAIUgoKCqIKCgoKCgqaEuoSmgoKogpSCqoKC6KSCqISCpoK6lAACEtKCgoKmloKClIKolIKCrISSlKaChJKUpoKogoKmqIKCpsyCgoKClIKCgpSIgoKUlMyClIKClKaClAAEFKIAAhSi")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/errors.go", "errors.cs", "AAkUgoKCgoKCgoKCgoKCgoKCAAUUooKCpqqizoIAAiCygoKCgpSCpoKCpoI=")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/hmac.go", "hmac.cs", "ABIqloSCmoKagqqCAAIapIKCqIKskoKCqAACFqKAgoKmkpS2", "27-29:1;33-35:2;39-41:3", "73=crypto.Hash.New;97=crypto.Hash.New")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/map_claims.go", "map_claims.cs", "AAoagqiCqIKogqiCqIKsgoKCppSCpqSUpqqCgpS0tIKCgpTIrIKqgoKmgoKm")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/none.go", "none.cs", "AA4cgoKUqoKohoKWgqiogoKm", "18-20:1")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/parser.go", "parser.cs", "ABg+orqCpqqCAAIUgoKCqIKCgoKCgqaEuoSmgoKogpSCqoKC6KSCqISCpoK6lAACEtKCgoKmloKClIKolIKCrISSlKaChJKUpoKogoKmqIKCpqyCgoKClIKCgpSIgoKUlKyClIKClKaClAACFKIAAhSi")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/parser_option.go", "parser_option.cs", "AAkagpK8goK8goK6goK+goK8goK8goK8goIAAxiikgADHKKSggADGIKCAAMYgoIAAxCCgr6Cgg==", "14-16:1;22-24:1;30-32:1;37-39:1;46-48:1;54-56:1;62-64:1;70-72:1;84-86:1;100-103:1;115-117:1;129-131:1;139-141:1;148-150:1")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/registered_claims.go", "registered_claims.cs", "ABJIgqiCqIKogqiCqII=")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go", "rsa.cs", "ABUuhIKagpqCyoKqgoKUgqiClIKWqoKCloKogqaCloKU", "26-28:1;32-34:2;38-40:3")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go", "rsa_pss.cs", "ABY2hAALGJoACxiaAAsYzoKClMSogpSClIKCpqqClJTEqIKmgpaClA==", "41-43:1;58-60:2;75-77:3")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/registered_claims.go", "registered_claims.cs", "AA5IgqiCqIKogqiCqII=")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go", "rsa.cs", "ABQuhIKagpqCqoKqgoKUgqiClIKWuoKCloKogqaClpKU", "26-28:1;32-34:2;38-40:3")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go", "rsa_pss.cs", "ABU2hAALGJoACxiaAAsYroKClMSogpSClIKCprqClJTEqIKmgpaSlA==", "41-43:1;58-60:2;75-77:3")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/rsa_utils.go", "rsa_utils.cs", "AAsWgoKYgpaCgqaCgoK4goKCpgACEIKWgoKmlIKCpoKCuIKCgqaogpaCgqiCgoKUgsqCgoKm")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/signing_method.go", "signing_method.cs", "7oIABxyigpSiprKClIKU2LKClIKU")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/token.go", "token.cs", "ACBSotqiAAsegoKCpoKCppSsgoKCpoKCpq6C", "", "", "45=Alg/1/1/3")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/types.go", "types.cs", "ABZMgqqCgsqCgoKUAAEYgpSUrqKqgqaCpoKUAAgQopSCppSUtLSCgoKUxrSmlKaMgqY=")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/validator.go", "validator.cs", "ABuoAaKCAAQSgr6ClKyCrIKogoK6goK6goK6goK8goKCuIKmAAIWgoKCpoKmAAIWgoKCpoKmAAIWgoKCpoKmAAIUgoKCqoKCpoKEgriqgoK4AAIUgoKCpoKmAAIUgoKCpoKmyoKClLyCgpQ=")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/signing_method.go", "signing_method.cs", "7oIABxyCgpSCloKClIKUmIKClIKU")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/token.go", "token.cs", "ACBSotqiAAkegoKCpoKCppSsgoKCpoKCpq6C", "", "", "45=Alg/1/1/3")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/types.go", "types.cs", "ABVMgqqCgqqCgoKUAAEYgpSUrqKqgqaCpoKUAAQQopSCppSUtLSCgoKUxrSmlKaMgqY=")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/validator.go", "validator.cs", "ABuoAaKCAAISgr6ClKyCrIKogoK6goK6goK6goK8goKCuIKmAAIWgoKCpoKmAAIWgoKCpoKmAAIWgoKCpoKmAAIUgoKCqoKCpoKEgriqgoK4AAIUgoKCpoKmAAIUgoKCpoKmqoKClLyCgpQ=")]
 // </GoSourcePositionMaps>
 
-namespace go.github.com.golang_jwt.jwt;
+namespace go.github.com.golang_jwt.jwt.v5;
+
+using static go.github.com.golang_jwt.jwt.v5.jwt_package;
+using time = go.time_package;
 
 [GoPackage("jwt", ImportPath = "github.com/golang-jwt/jwt/v5")]
 public static partial class jwt_package
@@ -124,12 +131,19 @@ public static partial class jwt_package
     public partial struct SigningMethodHMAC {}
     public partial struct SigningMethodRSA {}
     public partial struct SigningMethodRSAPSS {}
-    public partial struct Token {}
+    [GoBoxViews] public partial struct Token {}
     public partial struct Validator {}
     public partial struct VerificationKeySet {}
     public partial struct signingMethodNone {}
     public partial struct unsafeNoneMagicConstant {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -168,18 +182,105 @@ public static partial class jwt_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(jwt_package.ClaimStrings)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛClaimStrings;
-[GoMethodHost(typeof(jwt_package.MapClaims)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛMapClaims;
-[GoMethodHost(typeof(jwt_package.NumericDate)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛNumericDate;
-[GoMethodHost(typeof(jwt_package.Parser)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛParser;
-[GoMethodHost(typeof(jwt_package.RegisteredClaims)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛRegisteredClaims;
-[GoMethodHost(typeof(jwt_package.SigningMethodECDSA)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛSigningMethodECDSA;
-[GoMethodHost(typeof(jwt_package.SigningMethodEd25519)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛSigningMethodEd25519;
-[GoMethodHost(typeof(jwt_package.SigningMethodHMAC)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛSigningMethodHMAC;
-[GoMethodHost(typeof(jwt_package.SigningMethodRSA)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛSigningMethodRSA;
-[GoMethodHost(typeof(jwt_package.SigningMethodRSAPSS)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛSigningMethodRSAPSS;
-[GoMethodHost(typeof(jwt_package.Token)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛToken;
-[GoMethodHost(typeof(jwt_package.Validator)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛValidator;
-[GoMethodHost(typeof(jwt_package.joinedError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛjoinedError;
-[GoMethodHost(typeof(jwt_package.signingMethodNone)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class jwtᴛsigningMethodNone;
+[GoMethodHost(typeof(jwt_package.ClaimStrings)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛClaimStrings;
+[GoMethodHost(typeof(jwt_package.MapClaims)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛMapClaims;
+[GoMethodHost(typeof(jwt_package.NumericDate)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛNumericDate;
+[GoMethodHost(typeof(jwt_package.Parser)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛParser;
+[GoMethodHost(typeof(jwt_package.RegisteredClaims)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛRegisteredClaims;
+[GoMethodHost(typeof(jwt_package.SigningMethodECDSA)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛSigningMethodECDSA;
+[GoMethodHost(typeof(jwt_package.SigningMethodEd25519)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛSigningMethodEd25519;
+[GoMethodHost(typeof(jwt_package.SigningMethodHMAC)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛSigningMethodHMAC;
+[GoMethodHost(typeof(jwt_package.SigningMethodRSA)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛSigningMethodRSA;
+[GoMethodHost(typeof(jwt_package.SigningMethodRSAPSS)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛSigningMethodRSAPSS;
+[GoMethodHost(typeof(jwt_package.Token)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛToken;
+[GoMethodHost(typeof(jwt_package.Validator)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛValidator;
+[GoMethodHost(typeof(jwt_package.joinedError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛjoinedError;
+[GoMethodHost(typeof(jwt_package.signingMethodNone)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class jwtᴛsigningMethodNone;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class jwtᴛClaimStrings {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ UnmarshalJSON(this ref ClaimStrings s, slice<byte> data) => jwt_package.UnmarshalJSON⁔(ref s, data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte> b, error err) MarshalJSON(this ClaimStrings s) => jwt_package.MarshalJSON⁔(s);
+}
+partial class jwtᴛMapClaims {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<NumericDate>, error) GetExpirationTime(this MapClaims m) => jwt_package.GetExpirationTime⁔(m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<NumericDate>, error) GetNotBefore(this MapClaims m) => jwt_package.GetNotBefore⁔(m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<NumericDate>, error) GetIssuedAt(this MapClaims m) => jwt_package.GetIssuedAt⁔(m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ClaimStrings, error) GetAudience(this MapClaims m) => jwt_package.GetAudience⁔(m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) GetIssuer(this MapClaims m) => jwt_package.GetIssuer⁔(m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) GetSubject(this MapClaims m) => jwt_package.GetSubject⁔(m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ж<NumericDate>, error) parseNumericDate(this MapClaims m, @string key) => jwt_package.parseNumericDate⁔(m, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ClaimStrings, error) parseClaimsString(this MapClaims m, @string key) => jwt_package.parseClaimsString⁔(m, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (@string, error) parseString(this MapClaims m, @string key) => jwt_package.parseString⁔(m, key);
+}
+partial class jwtᴛNumericDate {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte> b, error err) MarshalJSON(this NumericDate date) => jwt_package.MarshalJSON⁔(date);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ UnmarshalJSON(this ref NumericDate date, slice<byte> b) => jwt_package.UnmarshalJSON⁔(ref date, b);
+}
+partial class jwtᴛParser {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Token>, error) Parse(this ref Parser p, @string tokenString, Keyfunc keyFunc) => jwt_package.Parse⁔(ref p, tokenString, keyFunc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Token>, error) ParseWithClaims(this ref Parser p, @string tokenString, Claims claims, Keyfunc keyFunc) => jwt_package.ParseWithClaims⁔(ref p, tokenString, claims, keyFunc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Token> token, slice<@string> parts, error err) ParseUnverified(this ref Parser p, @string tokenString, Claims claimsʗp) => jwt_package.ParseUnverified⁔(ref p, tokenString, claimsʗp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) DecodeSegment(this ref Parser p, @string seg) => jwt_package.DecodeSegment⁔(ref p, seg);
+}
+partial class jwtᴛRegisteredClaims {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<NumericDate>, error) GetExpirationTime(this RegisteredClaims c) => jwt_package.GetExpirationTime⁔(c);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<NumericDate>, error) GetNotBefore(this RegisteredClaims c) => jwt_package.GetNotBefore⁔(c);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<NumericDate>, error) GetIssuedAt(this RegisteredClaims c) => jwt_package.GetIssuedAt⁔(c);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ClaimStrings, error) GetAudience(this RegisteredClaims c) => jwt_package.GetAudience⁔(c);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) GetIssuer(this RegisteredClaims c) => jwt_package.GetIssuer⁔(c);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) GetSubject(this RegisteredClaims c) => jwt_package.GetSubject⁔(c);
+}
+partial class jwtᴛSigningMethodECDSA {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Alg(this ref SigningMethodECDSA m) => jwt_package.Alg⁔(ref m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Verify(this ref SigningMethodECDSA m, @string signingString, slice<byte> sig, any key) => jwt_package.Verify⁔(ref m, signingString, sig, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) Sign(this ref SigningMethodECDSA m, @string signingString, any key) => jwt_package.Sign⁔(ref m, signingString, key);
+}
+partial class jwtᴛSigningMethodEd25519 {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Alg(this ref SigningMethodEd25519 m) => jwt_package.Alg⁔(ref m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Verify(this ref SigningMethodEd25519 m, @string signingString, slice<byte> sig, any key) => jwt_package.Verify⁔(ref m, signingString, sig, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) Sign(this ref SigningMethodEd25519 m, @string signingString, any key) => jwt_package.Sign⁔(ref m, signingString, key);
+}
+partial class jwtᴛSigningMethodHMAC {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Alg(this ref SigningMethodHMAC m) => jwt_package.Alg⁔(ref m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Verify(this ж<SigningMethodHMAC> Ꮡm, @string signingString, slice<byte> sig, any key) => jwt_package.Verify⁔(Ꮡm, signingString, sig, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) Sign(this ж<SigningMethodHMAC> Ꮡm, @string signingString, any key) => jwt_package.Sign⁔(Ꮡm, signingString, key);
+}
+partial class jwtᴛSigningMethodRSA {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Alg(this ref SigningMethodRSA m) => jwt_package.Alg⁔(ref m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Verify(this ref SigningMethodRSA m, @string signingString, slice<byte> sig, any key) => jwt_package.Verify⁔(ref m, signingString, sig, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) Sign(this ref SigningMethodRSA m, @string signingString, any key) => jwt_package.Sign⁔(ref m, signingString, key);
+}
+partial class jwtᴛSigningMethodRSAPSS {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Verify(this ref SigningMethodRSAPSS m, @string signingString, slice<byte> sig, any key) => jwt_package.Verify⁔(ref m, signingString, sig, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) Sign(this ref SigningMethodRSAPSS m, @string signingString, any key) => jwt_package.Sign⁔(ref m, signingString, key);
+}
+partial class jwtᴛToken {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) SignedString(this ref Token t, any key) => jwt_package.SignedString⁔(ref t, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) SigningString(this ref Token t) => jwt_package.SigningString⁔(ref t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string EncodeSegment(this ref Token _, slice<byte> seg) => jwt_package.EncodeSegment⁔(ref _, seg);
+}
+partial class jwtᴛValidator {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Validate(this ref Validator v, Claims claims) => jwt_package.Validate⁔(ref v, claims);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error verifyExpiresAt(this ref Validator v, Claims claims, time.Time cmp, bool @required) => jwt_package.verifyExpiresAt⁔(ref v, claims, cmp, @required);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error verifyIssuedAt(this ref Validator v, Claims claims, time.Time cmp, bool @required) => jwt_package.verifyIssuedAt⁔(ref v, claims, cmp, @required);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error verifyNotBefore(this ref Validator v, Claims claims, time.Time cmp, bool @required) => jwt_package.verifyNotBefore⁔(ref v, claims, cmp, @required);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error verifyAudience(this ref Validator v, Claims claims, slice<@string> cmp, bool expectAllAud) => jwt_package.verifyAudience⁔(ref v, claims, cmp, expectAllAud);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error verifyIssuer(this ref Validator v, Claims claims, @string cmp, bool @required) => jwt_package.verifyIssuer⁔(ref v, claims, cmp, @required);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error verifySubject(this ref Validator v, Claims claims, @string cmp, bool @required) => jwt_package.verifySubject⁔(ref v, claims, cmp, @required);
+}
+partial class jwtᴛjoinedError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this joinedError je) => jwt_package.Error⁔(je);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<error> Unwrap(this joinedError je) => jwt_package.Unwrap⁔(je);
+}
+partial class jwtᴛsigningMethodNone {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Alg(this ref signingMethodNone m) => jwt_package.Alg⁔(ref m);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ Verify(this ref signingMethodNone m, @string signingString, slice<byte> sig, any key) => jwt_package.Verify⁔(ref m, signingString, sig, key);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) Sign(this ref signingMethodNone m, @string signingString, any key) => jwt_package.Sign⁔(ref m, signingString, key);
+}
+// </MethodForwarders>

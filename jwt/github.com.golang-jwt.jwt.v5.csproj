@@ -3,7 +3,7 @@
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <TargetFramework Condition="'$(TargetFramework)'==''">net10.0</TargetFramework>
-    <RootNamespace>go.github.com.golang_jwt.jwt</RootNamespace>
+    <RootNamespace>go.github.com.golang_jwt.jwt.v5</RootNamespace>
     <AssemblyName>github.com.golang-jwt.jwt.v5</AssemblyName>
     <Product>go2cs</Product>
     <Description>$(AssemblyName) ($(TargetFramework) - $(Configuration))</Description>
@@ -34,7 +34,7 @@
     <InterceptorsNamespaces>$(InterceptorsNamespaces);go2cs.Interceptors</InterceptorsNamespaces>
     <WarningsAsErrors>$(WarningsAsErrors);CS8032;CS8034;CS8784;CS8785;CS9057</WarningsAsErrors>
     <!-- What this package's conversion is a function of; nugetgo-pack.ps1 checks its validation proof names the same -->
-    <GoInputDigest>sha256-857809b88e992e08c50ce460e72c1b93069bed0a2dc067001f51527d6c75d7c2</GoInputDigest>
+    <GoInputDigest>sha256-2d1204f4245dfbe7ef29ae9297f5951212028bcd7197a1ba5c1988efa4bf6b85</GoInputDigest>
   </PropertyGroup>
 
   <!-- Same-package Go tests run in a separate assembly but retain package-private access. -->

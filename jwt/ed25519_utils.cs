@@ -1,4 +1,4 @@
-namespace go.github.com.golang_jwt.jwt;
+namespace go.github.com.golang_jwt.jwt.v5;
 
 using crypto = crypto_package;
 using ed25519 = go.crypto.ed25519_package;

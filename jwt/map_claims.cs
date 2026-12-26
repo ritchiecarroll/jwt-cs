@@ -1,41 +1,38 @@
-namespace go.github.com.golang_jwt.jwt;
+namespace go.github.com.golang_jwt.jwt.v5;
 
 using json = encoding.json_package;
 using fmt = fmt_package;
 using encoding;
-using static jwt_package;
 
 partial class jwt_package {
 
 partial struct MapClaims /*map[@string, any]*/;
 
-} partial class jwtᴛMapClaims {
-
-public static (ж<NumericDate>, error) GetExpirationTime(this MapClaims m) {
+internal static (ж<NumericDate>, error) GetExpirationTime⁔(/*this*/ MapClaims m) {
     return m.parseNumericDate("exp");
 }
 
-public static (ж<NumericDate>, error) GetNotBefore(this MapClaims m) {
+internal static (ж<NumericDate>, error) GetNotBefore⁔(/*this*/ MapClaims m) {
     return m.parseNumericDate("nbf");
 }
 
-public static (ж<NumericDate>, error) GetIssuedAt(this MapClaims m) {
+internal static (ж<NumericDate>, error) GetIssuedAt⁔(/*this*/ MapClaims m) {
     return m.parseNumericDate("iat");
 }
 
-public static (ClaimStrings, error) GetAudience(this MapClaims m) {
+internal static (ClaimStrings, error) GetAudience⁔(/*this*/ MapClaims m) {
     return m.parseClaimsString("aud");
 }
 
-public static (@string, error) GetIssuer(this MapClaims m) {
+internal static (@string, error) GetIssuer⁔(/*this*/ MapClaims m) {
     return m.parseString("iss");
 }
 
-public static (@string, error) GetSubject(this MapClaims m) {
+internal static (@string, error) GetSubject⁔(/*this*/ MapClaims m) {
     return m.parseString("sub");
 }
 
-internal static (ж<NumericDate>, error) parseNumericDate(this MapClaims m, @string key) {
+internal static (ж<NumericDate>, error) parseNumericDate⁔(/*this*/ MapClaims m, @string key) {
     var (v, ok) = m[key, ꟷ];
     if (!ok) {
         return (default, default);
@@ -58,7 +55,7 @@ internal static (ж<NumericDate>, error) parseNumericDate(this MapClaims m, @str
     return (default, newError(fmt.Sprintf("%s is invalid"u8, key), ErrInvalidType));
 }
 
-internal static (ClaimStrings, error) parseClaimsString(this MapClaims m, @string key) {
+internal static (ClaimStrings, error) parseClaimsString⁔(/*this*/ MapClaims m, @string key) {
     slice<@string> cs = default;
     switch (m[key].type()) {
     case @string v: {
@@ -83,7 +80,7 @@ internal static (ClaimStrings, error) parseClaimsString(this MapClaims m, @strin
     return (cs, default);
 }
 
-internal static (@string, error) parseString(this MapClaims m, @string key) {
+internal static (@string, error) parseString⁔(/*this*/ MapClaims m, @string key) {
     bool ok = default;
     any raw = default;
     @string iss = default;
@@ -100,4 +97,4 @@ internal static (@string, error) parseString(this MapClaims m, @string key) {
     return (iss, default);
 }
 
-} // end jwtᴛMapClaims
+} // end jwt_package

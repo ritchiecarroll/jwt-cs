@@ -1,9 +1,9 @@
-namespace go.github.com.golang_jwt.jwt;
+namespace go.github.com.golang_jwt.jwt.v5;
 
 using fmt = fmt_package;
 using slices = slices_package;
 using time = time_package;
-using static jwt_package;
+using ꓸꓸꓸParserOption = variadic<jwt_package.ParserOption>;
 
 partial class jwt_package {
 
@@ -25,16 +25,14 @@ partial struct Validator {
     internal @string expectedSub;
 }
 
-public static ж<Validator> NewValidator(params Span<Action<ж<Parser>>> optsʗp) {
-    var opts = optsʗp.sslice();
+public static ж<Validator> NewValidator(params ꓸꓸꓸParserOption optsʗp) {
+    var opts = optsʗp;
 
     var p = NewParser(opts.ꓸꓸꓸ);
     return p.validator;
 }
 
-} partial class jwtᴛValidator {
-
-public static error Validate(this ref Validator v, Claims claims) {
+internal static partial error Validate⁔(/*this*/ ref Validator v, Claims claims) {
     time.Time now = default;
     slice<error> errs = new slice<error>(0, 6);
     error err = default;
@@ -91,7 +89,7 @@ public static error Validate(this ref Validator v, Claims claims) {
     return joinErrors(errs.ꓸꓸꓸ);
 }
 
-internal static error verifyExpiresAt(this ref Validator v, Claims claims, time.Time cmp, bool @required) {
+internal static partial error verifyExpiresAt⁔(/*this*/ ref Validator v, Claims claims, time.Time cmp, bool @required) {
     var (exp, err) = claims.GetExpirationTime();
     if (err != nil) {
         return err;
@@ -101,10 +99,10 @@ internal static error verifyExpiresAt(this ref Validator v, Claims claims, time.
         return errorIfRequired(@required, "exp");
     }
 
-    return errorIfFalse(cmp.Before((exp.Time).Add(+v.leeway)), ErrTokenExpired);
+    return errorIfFalse(cmp.Before(exp.Time.Add(v.leeway)), ErrTokenExpired);
 }
 
-internal static error verifyIssuedAt(this ref Validator v, Claims claims, time.Time cmp, bool @required) {
+internal static partial error verifyIssuedAt⁔(/*this*/ ref Validator v, Claims claims, time.Time cmp, bool @required) {
     var (iat, err) = claims.GetIssuedAt();
     if (err != nil) {
         return err;
@@ -117,7 +115,7 @@ internal static error verifyIssuedAt(this ref Validator v, Claims claims, time.T
     return errorIfFalse(!cmp.Before(iat.Value.Time.Add(-v.leeway)), ErrTokenUsedBeforeIssued);
 }
 
-internal static error verifyNotBefore(this ref Validator v, Claims claims, time.Time cmp, bool @required) {
+internal static partial error verifyNotBefore⁔(/*this*/ ref Validator v, Claims claims, time.Time cmp, bool @required) {
     var (nbf, err) = claims.GetNotBefore();
     if (err != nil) {
         return err;
@@ -130,7 +128,7 @@ internal static error verifyNotBefore(this ref Validator v, Claims claims, time.
     return errorIfFalse(!cmp.Before(nbf.Value.Time.Add(-v.leeway)), ErrTokenNotValidYet);
 }
 
-internal static error verifyAudience(this ref Validator v, Claims claims, slice<@string> cmp, bool expectAllAud) {
+internal static error verifyAudience⁔(/*this*/ ref Validator v, Claims claims, slice<@string> cmp, bool expectAllAud) {
     var (aud, err) = claims.GetAudience();
     if (err != nil) {
         return err;
@@ -160,7 +158,7 @@ internal static error verifyAudience(this ref Validator v, Claims claims, slice<
     return default;
 }
 
-internal static error verifyIssuer(this ref Validator v, Claims claims, @string cmp, bool @required) {
+internal static partial error verifyIssuer⁔(/*this*/ ref Validator v, Claims claims, @string cmp, bool @required) {
     var (iss, err) = claims.GetIssuer();
     if (err != nil) {
         return err;
@@ -173,7 +171,7 @@ internal static error verifyIssuer(this ref Validator v, Claims claims, @string 
     return errorIfFalse(iss == cmp, ErrTokenInvalidIssuer);
 }
 
-internal static error verifySubject(this ref Validator v, Claims claims, @string cmp, bool @required) {
+internal static partial error verifySubject⁔(/*this*/ ref Validator v, Claims claims, @string cmp, bool @required) {
     var (sub, err) = claims.GetSubject();
     if (err != nil) {
         return err;
@@ -185,8 +183,6 @@ internal static error verifySubject(this ref Validator v, Claims claims, @string
 
     return errorIfFalse(sub == cmp, ErrTokenInvalidSubject);
 }
-
-} partial class jwt_package {
 
 internal static error errorIfFalse(bool value, error err) {
     if (value) {
