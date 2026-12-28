@@ -21,7 +21,8 @@ public static (ж<ecdsa.PrivateKey>, error) ParseECPrivateKeyFromPEM(slice<byte>
     }
 
     any parsedKey = default;
-    (parsedKey, err) = x509.ParseECPrivateKey(block.Bytes); if (err != nil) {
+    (var parsedKeyᴛ1, err) = x509.ParseECPrivateKey(block.Bytes);
+    parsedKey = parsedKeyᴛ1.OrTypedNil(); if (err != nil) {
         (parsedKey, err) = x509.ParsePKCS8PrivateKey(block.Bytes); if (err != nil) {
             return (default, err);
         }

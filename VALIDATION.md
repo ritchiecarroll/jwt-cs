@@ -9,8 +9,8 @@ Both sides of every reading were built with `-tags purego,safe,noasm`; the conve
 
 | Package | Matched | Disclosed | Input digest | Proof |
 |:--|--:|--:|:--|:--|
-| `github.com/golang-jwt/jwt/v5` | 186 | 0 | `sha256-2d1204f4245dfbe7ef29ae9297f5951212028bcd7197a1ba5c1988efa4bf6b85` | [index.md](index.md) |
-| `github.com/golang-jwt/jwt/v5/request` | 3 | 0 | `sha256-58f36609a6ce5b7110426474c5eaae67ff7615295ea91ccd2057b77d94c2b211` | [request.md](request.md) |
+| `github.com/golang-jwt/jwt/v5` | 186 | 0 | `sha256-583cfae80184b1b1a05bfdff088b720f87967b4851b13dd74f7b570aff4307cb` | [index.md](index.md) |
+| `github.com/golang-jwt/jwt/v5/request` | 3 | 0 | `sha256-6968e28a4a9120f8af808ae3e26614d8f398adb1d0cbb363146b5fd4a4e5a466` | [request.md](request.md) |
 
 **Total: 189 matched · 0 disclosed** across 2 package(s).
 

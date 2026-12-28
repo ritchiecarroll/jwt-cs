@@ -81,7 +81,7 @@ using System.Runtime.CompilerServices;
 
 // <GoSourcePositionMaps>
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/ecdsa.go", "ecdsa.cs", "AA8aAAwmhIKagpqCqoKqhIKUxKaCpoKWgpSCloKmqoSClMSogqaClpKUgqaCgqyCgpSU", "35-37:1;41-43:2;47-49:3")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/ecdsa_utils.go", "ecdsa_utils.cs", "AAsWgpiCloKCqIKCgriCgoKmqIKWgoKogoKClLiCgoKm")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/ecdsa_utils.go", "ecdsa_utils.cs", "AAsWgpiCloKCqIKSgriCgoKmqIKWgoKogoKClLiCgoKm")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/ed25519.go", "ed25519.cs", "AAsWAAYYgoKqgqqCgpSCpoKogqaqgoKUgqaCrIKCpg==", "25-27:1")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/ed25519_utils.go", "ed25519_utils.cs", "AAwYgpiCloKCqIKCpoKCgqaogpaCgqiCgqaCgoKm")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/errors.go", "errors.cs", "AAkUgoKCgoKCgoKCgoKCgoKCAAUUooKCpqqizoIAAiCygoKCgpSCpoKCpoI=")]
@@ -93,7 +93,7 @@ using System.Runtime.CompilerServices;
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/registered_claims.go", "registered_claims.cs", "AA5IgqiCqIKogqiCqII=")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/rsa.go", "rsa.cs", "ABQuhIKagpqCqoKqgoKUgqiClIKWuoKCloKogqaClpKU", "26-28:1;32-34:2;38-40:3")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/rsa_pss.go", "rsa_pss.cs", "ABU2hAALGJoACxiaAAsYroKClMSogpSClIKCprqClJTEqIKmgpaSlA==", "41-43:1;58-60:2;75-77:3")]
-[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/rsa_utils.go", "rsa_utils.cs", "AAsWgoKYgpaCgqaCgoK4goKCpgACEIKWgoKmlIKCpoKCuIKCgqaogpaCgqiCgoKUgsqCgoKm")]
+[assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/rsa_utils.go", "rsa_utils.cs", "AAsWgoKYgpaCgqaCkoK4goKCpgACEIKWgoKmlIKCppKCuIKCgqaogpaCgqiCgoKUksqCgoKm")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/signing_method.go", "signing_method.cs", "7oIABxyCgpSCloKClIKUmIKClIKU")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/token.go", "token.cs", "ACBSotqiAAkegoKCpoKCppSsgoKCpoKCpq6C", "", "", "45=Alg/1/1/3")]
 [assembly: GoPositionMap("github.com/golang-jwt/jwt/v5@v5.3.1/types.go", "types.cs", "ABVMgqqCgqqCgoKUAAEYgpSUrqKqgqaCpoKUAAQQopSCppSUtLSCgoKUxrSmlKaMgqY=")]

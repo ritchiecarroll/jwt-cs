@@ -22,7 +22,8 @@ public static (ж<rsa.PrivateKey>, error) ParseRSAPrivateKeyFromPEM(slice<byte> 
     }
 
     any parsedKey = default;
-    (parsedKey, err) = x509.ParsePKCS1PrivateKey(block.Bytes); if (err != nil) {
+    (var parsedKeyᴛ1, err) = x509.ParsePKCS1PrivateKey(block.Bytes);
+    parsedKey = parsedKeyᴛ1.OrTypedNil(); if (err != nil) {
         (parsedKey, err) = x509.ParsePKCS8PrivateKey(block.Bytes); if (err != nil) {
             return (default, err);
         }
@@ -52,7 +53,8 @@ public static (ж<rsa.PrivateKey>, error) ParseRSAPrivateKeyFromPEMWithPassword(
         return (default, err);
     }
 
-    (parsedKey, err) = x509.ParsePKCS1PrivateKey(blockDecrypted); if (err != nil) {
+    (var parsedKeyᴛ1, err) = x509.ParsePKCS1PrivateKey(blockDecrypted);
+    parsedKey = parsedKeyᴛ1.OrTypedNil(); if (err != nil) {
         (parsedKey, err) = x509.ParsePKCS8PrivateKey(blockDecrypted); if (err != nil) {
             return (default, err);
         }
@@ -80,7 +82,8 @@ public static (ж<rsa.PublicKey>, error) ParseRSAPublicKeyFromPEM(slice<byte> ke
         var (cert, errΔ1) = x509.ParseCertificate(block.Bytes); if (errΔ1 == nil) {
             parsedKey = cert.PublicKey;
         } else {
-            (parsedKey, errΔ1) = x509.ParsePKCS1PublicKey(block.Bytes); if (errΔ1 != nil) {
+            (var parsedKeyᴛ1, errΔ1) = x509.ParsePKCS1PublicKey(block.Bytes);
+            parsedKey = parsedKeyᴛ1.OrTypedNil(); if (errΔ1 != nil) {
                 return (default, errΔ1);
             }
         }

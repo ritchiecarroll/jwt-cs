@@ -213,7 +213,8 @@ internal static error signToken() {
         if (!ok) {
             return fmt.Errorf("couldn't convert key data to key"u8);
         }
-        (key, err) = jwt.ParseECPrivateKeyFromPEM(k);
+        (var keyᴛ1, err) = jwt.ParseECPrivateKeyFromPEM(k);
+        key = keyᴛ1.OrTypedNil();
         if (err != nil) {
             return err;
         }
@@ -224,7 +225,8 @@ internal static error signToken() {
         if (!ok) {
             return fmt.Errorf("couldn't convert key data to key"u8);
         }
-        (key, err) = jwt.ParseRSAPrivateKeyFromPEM(k);
+        (var keyᴛ2, err) = jwt.ParseRSAPrivateKeyFromPEM(k);
+        key = keyᴛ2.OrTypedNil();
         if (err != nil) {
             return err;
         }
