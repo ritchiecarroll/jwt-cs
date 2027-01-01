@@ -119,7 +119,7 @@ public static partial class jwt_package
     public partial interface Claims {}
     public partial interface ClaimsValidator {}
     public partial interface SigningMethod {}
-    [GoLocalName("VerificationKey")] public partial interface VerificationKeyᴅ {}
+    [GoLocalName("VerificationKey", Stored = typeof(object))] public partial interface VerificationKeyᴅ {}
     public partial interface VerificationKeyᴛ1<ΔT> {}
     public partial struct ClaimStrings {}
     public partial struct MapClaims {}
@@ -133,7 +133,7 @@ public static partial class jwt_package
     public partial struct SigningMethodRSAPSS {}
     [GoBoxViews] public partial struct Token {}
     public partial struct Validator {}
-    public partial struct VerificationKeySet {}
+    [GoMemberRecord("Keys", GoMemberFact.Descriptor, typeof(slice<VerificationKeyᴅ>))] public partial struct VerificationKeySet {}
     public partial struct signingMethodNone {}
     public partial struct unsafeNoneMagicConstant {}
     // </TypeAccessibility>
@@ -244,35 +244,35 @@ partial class jwtᴛSigningMethodECDSA {
 partial class jwtᴛSigningMethodEd25519 {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Alg(this ref SigningMethodEd25519 m) => jwt_package.Alg⁔(ref m);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Verify(this ref SigningMethodEd25519 m, @string signingString, slice<byte> sig, any key) => jwt_package.Verify⁔(ref m, signingString, sig, key);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) Sign(this ref SigningMethodEd25519 m, @string signingString, any key) => jwt_package.Sign⁔(ref m, signingString, key);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static (slice<byte>, error) Sign(this ref SigningMethodEd25519 m, @string signingString, any key) => jwt_package.Sign⁔(ref m, signingString, key);
 }
 partial class jwtᴛSigningMethodHMAC {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Alg(this ref SigningMethodHMAC m) => jwt_package.Alg⁔(ref m);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Verify(this ж<SigningMethodHMAC> Ꮡm, @string signingString, slice<byte> sig, any key) => jwt_package.Verify⁔(Ꮡm, signingString, sig, key);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) Sign(this ж<SigningMethodHMAC> Ꮡm, @string signingString, any key) => jwt_package.Sign⁔(Ꮡm, signingString, key);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error Verify(this ж<SigningMethodHMAC> Ꮡm, @string signingString, slice<byte> sig, any key) => jwt_package.Verify⁔(Ꮡm, signingString, sig, key);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static (slice<byte>, error) Sign(this ж<SigningMethodHMAC> Ꮡm, @string signingString, any key) => jwt_package.Sign⁔(Ꮡm, signingString, key);
 }
 partial class jwtᴛSigningMethodRSA {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Alg(this ref SigningMethodRSA m) => jwt_package.Alg⁔(ref m);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Verify(this ref SigningMethodRSA m, @string signingString, slice<byte> sig, any key) => jwt_package.Verify⁔(ref m, signingString, sig, key);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) Sign(this ref SigningMethodRSA m, @string signingString, any key) => jwt_package.Sign⁔(ref m, signingString, key);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error Verify(this ref SigningMethodRSA m, @string signingString, slice<byte> sig, any key) => jwt_package.Verify⁔(ref m, signingString, sig, key);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static (slice<byte>, error) Sign(this ref SigningMethodRSA m, @string signingString, any key) => jwt_package.Sign⁔(ref m, signingString, key);
 }
 partial class jwtᴛSigningMethodRSAPSS {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Verify(this ref SigningMethodRSAPSS m, @string signingString, slice<byte> sig, any key) => jwt_package.Verify⁔(ref m, signingString, sig, key);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte>, error) Sign(this ref SigningMethodRSAPSS m, @string signingString, any key) => jwt_package.Sign⁔(ref m, signingString, key);
 }
 partial class jwtᴛToken {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) SignedString(this ref Token t, any key) => jwt_package.SignedString⁔(ref t, key);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static (@string, error) SignedString(this ref Token t, any key) => jwt_package.SignedString⁔(ref t, key);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) SigningString(this ref Token t) => jwt_package.SigningString⁔(ref t);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string EncodeSegment(this ref Token _, slice<byte> seg) => jwt_package.EncodeSegment⁔(ref _, seg);
 }
 partial class jwtᴛValidator {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Validate(this ref Validator v, Claims claims) => jwt_package.Validate⁔(ref v, claims);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error verifyExpiresAt(this ref Validator v, Claims claims, time.Time cmp, bool @required) => jwt_package.verifyExpiresAt⁔(ref v, claims, cmp, @required);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error verifyIssuedAt(this ref Validator v, Claims claims, time.Time cmp, bool @required) => jwt_package.verifyIssuedAt⁔(ref v, claims, cmp, @required);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error verifyNotBefore(this ref Validator v, Claims claims, time.Time cmp, bool @required) => jwt_package.verifyNotBefore⁔(ref v, claims, cmp, @required);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error Validate(this ref Validator v, Claims claims) => jwt_package.Validate⁔(ref v, claims);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error verifyExpiresAt(this ref Validator v, Claims claims, time.Time cmp, bool @required) => jwt_package.verifyExpiresAt⁔(ref v, claims, cmp, @required);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error verifyIssuedAt(this ref Validator v, Claims claims, time.Time cmp, bool @required) => jwt_package.verifyIssuedAt⁔(ref v, claims, cmp, @required);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error verifyNotBefore(this ref Validator v, Claims claims, time.Time cmp, bool @required) => jwt_package.verifyNotBefore⁔(ref v, claims, cmp, @required);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error verifyAudience(this ref Validator v, Claims claims, slice<@string> cmp, bool expectAllAud) => jwt_package.verifyAudience⁔(ref v, claims, cmp, expectAllAud);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error verifyIssuer(this ref Validator v, Claims claims, @string cmp, bool @required) => jwt_package.verifyIssuer⁔(ref v, claims, cmp, @required);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error verifySubject(this ref Validator v, Claims claims, @string cmp, bool @required) => jwt_package.verifySubject⁔(ref v, claims, cmp, @required);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error verifyIssuer(this ref Validator v, Claims claims, @string cmp, bool @required) => jwt_package.verifyIssuer⁔(ref v, claims, cmp, @required);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error verifySubject(this ref Validator v, Claims claims, @string cmp, bool @required) => jwt_package.verifySubject⁔(ref v, claims, cmp, @required);
 }
 partial class jwtᴛjoinedError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this joinedError je) => jwt_package.Error⁔(je);

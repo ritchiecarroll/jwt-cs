@@ -141,6 +141,6 @@ partial class requestᴛMultiExtractor {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) ExtractToken(this MultiExtractor e, ж<http.Request> Ꮡreq) => request_package.ExtractToken⁔(e, Ꮡreq);
 }
 partial class requestᴛPostExtractionFilter {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) ExtractToken(this ref PostExtractionFilter e, ж<http.Request> Ꮡreq) => request_package.ExtractToken⁔(ref e, Ꮡreq);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static (@string, error) ExtractToken(this ref PostExtractionFilter e, ж<http.Request> Ꮡreq) => request_package.ExtractToken⁔(ref e, Ꮡreq);
 }
 // </MethodForwarders>

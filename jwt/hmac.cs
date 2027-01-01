@@ -46,7 +46,7 @@ internal static partial error Verify⁔(/*this*/ ж<SigningMethodHMAC> Ꮡm, @st
     }
 
     var recvʗ1 = m.Hash;
-    var hasher = hmac.New(() => recvʗ1.New(), keyBytes);
+    var hasher = hmac.New([GoWrapper("Hash.New-fm", "crypto")] () => recvʗ1.New(), keyBytes);
     hasher.Write(slice<byte>(signingString));
     if (!hmac.Equal(sig, hasher.Sum(default))) {
         return ErrSignatureInvalid;
@@ -65,7 +65,7 @@ internal static partial (slice<byte>, error) Sign⁔(/*this*/ ж<SigningMethodHM
             }
 
             var recvʗ1 = m.Hash;
-            var hasher = hmac.New(() => recvʗ1.New(), keyBytes);
+            var hasher = hmac.New([GoWrapper("Hash.New-fm", "crypto")] () => recvʗ1.New(), keyBytes);
             hasher.Write(slice<byte>(signingString));
 
             return (hasher.Sum(default), default);

@@ -25,13 +25,13 @@ public static ж<NumericDate> NewNumericDate(time.Time t) {
 
 internal static ж<NumericDate> newNumericDateFromSeconds(float64 f) {
     var (round, frac) = math.Modf(f);
-    return NewNumericDate(time.Unix((int64)round, (int64)(frac * 1e9D)));
+    return NewNumericDate(time.Unix(trunc<int64>(round), trunc<int64>(frac * 1e9D)));
 }
 
 internal static (slice<byte> b, error err) MarshalJSON⁔(/*this*/ NumericDate date) {
     nint prec = default;
     if (TimePrecision < time.Second) {
-        prec = (nint)math.Log10((float64)time.Second / (float64)TimePrecision);
+        prec = trunc<nint>(math.Log10((float64)time.Second / (float64)TimePrecision));
     }
     var truncatedDate = date.Time.Truncate(TimePrecision);
 
